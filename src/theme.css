@@ -283,6 +283,19 @@
   color: #fff5f0;
 }
 
+.site-footer {
+  padding: 1.5rem 0 0.5rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  color: rgba(17, 17, 17, 0.58);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 @keyframes floatIn {
   from {
     opacity: 0;

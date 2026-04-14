@@ -172,6 +172,10 @@ function App() {
           ))}
         </div>
       </section>
+
+      <footer className="site-footer">
+        <p>Powered by Blackburn Works LLC</p>
+      </footer>
     </main>
   )
 }
