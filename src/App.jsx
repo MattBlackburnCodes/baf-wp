@@ -153,9 +153,7 @@ function App() {
           <p className="section-kicker">For Parties And Pop-Ups</p>
           <h2>Restaurant energy, mobile freedom.</h2>
           <p>
-            From bilingual booking support to day-of event service, the brand
-            already feels welcoming and community-first. This page turns that
-            into a fuller restaurant-style story.
+            From backyard parties to private events and pop-ups, Barriga’s & Friends brings fresh, made-to-order tacos directly to you. With live-fire cooking, bilingual support, and a seamless setup, every event feels effortless, welcoming, and full of flavor.
           </p>
         </div>
 
