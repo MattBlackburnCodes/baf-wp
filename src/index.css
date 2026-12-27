@@ -52,7 +52,7 @@ p{line-height:1.55;font-size:18px}
 body:has(.reel[open]){overflow:hidden}
 .strip{background:var(--orange);font-size:clamp(18px,2vw,38px);padding:24px 3vw;white-space:nowrap;overflow:hidden;gap:3vw}
 .strip div{gap:3vw}
-.strip b{font:1.25em/1 Arial}
+.strip .star{width:.9em;height:.9em;flex:none}
 .split{display:grid;grid-template-columns: .92fr 1.08fr;gap:6vw;padding:clamp(60px,7vw,120px) var(--pad);align-items:center}
 .split>*{min-width:0}
 .grill{align-self:stretch;position:relative}
@@ -81,6 +81,9 @@ html:lang(es) .strip{font-size:clamp(15px,1.75vw,34px)}
 h2{font-size:clamp(44px,5vw,88px);margin:18px 0}
 fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 12px}
 label,[role=status]{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+fieldset label{min-width:0}
+input[type=date]{max-width:100%;min-inline-size:0;appearance:none;-webkit-appearance:none}
+input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left}
 input,select,textarea{display:block;width:100%;min-width:0;margin-top:5px;background:white;border:1px solid #b7b2a8;border-radius:8px;font:400 16px DM,sans-serif;padding:10px;min-height:46px}
 .wide{grid-column:1/-1}
 [role=status] a{text-decoration:underline}
@@ -102,7 +105,7 @@ footer div{min-width:0}
  .grill{order:2}
  .grill img,.grill video,#menu img{position:static;aspect-ratio:1.5;object-position:30% 59%}
  .strip{justify-content:center;flex-wrap:wrap;row-gap:12px}
- .strip>b{display:none}
+ .strip>.star{display:none}
  .hero:after{background:linear-gradient(90deg,#12110f 25%,#12110fb0 55%,#0001),linear-gradient(0deg,#0008,transparent)}
 }
 @media(max-width:720px){
@@ -121,10 +124,11 @@ footer div{min-width:0}
  .controls>button{width:40px;height:40px}
  .controls>span{margin:0;letter-spacing:1px}
  .grill .reel-cover img{aspect-ratio:4/5;object-position:50% 8%}
- .strip,.strip div{gap:24px}
- .strip{padding:17px 0}
+ .strip div{gap:8px}
+ .strip{padding:17px 12px;gap:14px 5vw;font-size:clamp(14px,4vw,18px)}
  fieldset{gap:14px 10px}
  .split{gap:36px}
 }
-@media(max-width:390px){fieldset{grid-template-columns:1fr}.actions{gap:12px}.actions .btn{padding:0 12px}}
+@media(max-width:540px){fieldset{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:390px){.actions{gap:12px}.actions .btn{padding:0 12px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

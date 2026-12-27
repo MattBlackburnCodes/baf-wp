@@ -95,6 +95,12 @@ function Hero({ t }) {
   </section>
 }
 
+function Star() {
+  return <svg className="star" viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M10 0v20M0 10h20M3 3l14 14M3 17 17 3" stroke="currentColor" strokeWidth="2.5" />
+  </svg>
+}
+
 function App() {
   const [es, setEs] = useState(() => {
     try { return localStorage.getItem('baf-language') === 'es' }
@@ -123,8 +129,8 @@ function App() {
       <div className="strip" aria-hidden="true">
         {t(['Private parties', 'Birthdays', 'Weddings', 'Corporate events', 'Graduations'],
           ['Fiestas privadas', 'Cumpleaños', 'Bodas', 'Eventos empresariales', 'Graduaciones']).map(item =>
-          <div key={item}><b>✳</b>{item}</div>)}
-        <b>✳</b>
+          <div key={item}><Star />{item}</div>)}
+        <Star />
       </div>
       <section className="split" id="booking">
         <div className="grill">
