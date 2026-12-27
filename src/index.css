@@ -12,7 +12,14 @@ a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}
 :focus-visible{outline:3px solid #3584ff;outline-offset:4px}
 header,nav,.btn,.actions,.controls,.language,.eyebrow,.strip,.strip div,footer{display:flex;align-items:center}
 header,footer,.language,.strip{justify-content:space-between}
-header{padding:13px var(--pad);gap:15px}
+header{
+  padding:13px var(--pad);
+  gap:15px;
+  color-scheme:only light;
+  color:#151412;
+  /* Keep the transparent black logo on white when browsers darken solid colors. */
+  background:#fff linear-gradient(#fff,#fff);
+}
 .logo{display:block;width:100px}
 nav{gap:clamp(18px,3vw,54px);font-weight:700}
 .btn{display:inline-flex;justify-content:center;gap:20px;background:var(--orange);color:var(--ink);border-radius:40px;padding:0 26px;min-height:56px;font-weight:800}
