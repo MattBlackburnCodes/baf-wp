@@ -1,183 +1,169 @@
-import './theme.css'
+import { useEffect, useRef, useState } from 'react'
+import logo from './assets/logo.png'
+import Inquiry from './Inquiry'
 
-const highlights = [
-  'Traditional Mexican street food',
-  'Mobile taco catering for events',
-  'Bilingual booking support',
+const reviews = 'https://share.google/DmvQVakeBM8qEoM6h'
+const links = {
+  Instagram: 'https://www.instagram.com/barrigasandfriends',
+  Facebook: 'https://www.facebook.com/profile.php?id=61571819278008',
+}
+const video = import.meta.env.VITE_COOKING_VIDEO
+const reel = 'https://www.facebook.com/reel/1459728249455822/'
+const embed = 'https://www.facebook.com/plugins/video.php?height=476&href=' +
+  encodeURIComponent(reel) + '&show_text=false&width=267&t=0'
+const mapsKey = import.meta.env.VITE_GOOGLE_MAPS_KEY
+const place = import.meta.env.VITE_GOOGLE_PLACE_ID
+
+function Reviews({ t }) {
+  useEffect(() => {
+    if (!mapsKey || !place || document.querySelector('#maps')) return
+    const script = document.createElement('script')
+    script.id = 'maps'
+    script.src = 'https://maps.googleapis.com/maps/api/js?libraries=places&loading=async&key=' + encodeURIComponent(mapsKey)
+    document.head.append(script)
+  }, [])
+  return <section id="reviews">
+    <h2>{t('Google reviews', 'Reseñas en Google')}</h2>
+    {mapsKey && place && <gmp-place-details>
+      <gmp-place-details-place-request place={place} />
+      <gmp-place-name /><gmp-place-rating /><gmp-place-reviews />
+    </gmp-place-details>}
+    <a className="btn" href={reviews}>{t('Read or leave a review', 'Leer o escribir una reseña')} ↗</a>
+  </section>
+}
+
+function Logo() {
+  // Use brightness as inverse alpha to preserve the supplied mark on any background.
+  return <svg className="logo" viewBox="122 205 552 392" role="img" aria-label="Barriga’s & Friends">
+    <filter id="ink" colorInterpolationFilters="sRGB">
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 0 1"/>
+    </filter>
+    <image href={logo} width="796" height="796" filter="url(#ink)" />
+  </svg>
+}
+
+const photos = [
+  ['tacos-roja', 'Street tacos with red salsa, onions and cilantro', 'Tacos con salsa roja, cebolla y cilantro'],
+  ['grill-smile', 'Daniel smiling at the grill', 'Daniel sonriendo en la parrilla'],
+  ['linktree-5', 'The Barriga’s & Friends catering crew', 'El equipo de Barriga’s & Friends'],
 ]
 
-const specialties = [
-  {
-    title: 'Street Taco Service',
-    description:
-      'Fresh tortillas, grilled meats, bright salsa, onion, cilantro, and the kind of flavor that feels straight off the plancha.',
-  },
-  {
-    title: 'On-Site Catering',
-    description:
-      'A mobile setup that brings the kitchen to your party, pop-up, family gathering, or private celebration.',
-  },
-  {
-    title: 'Built For Community',
-    description:
-      "Barriga's & Friends carries the spirit of a neighborhood taquiza with a polished event-ready presentation.",
-  },
-]
+function ReelButton({ t }) {
+  const dialog = useRef(null)
+  const [open, setOpen] = useState(false)
+  const title = t('Cooking with Barriga’s & Friends', 'Cocinando con Barriga’s & Friends')
+  return <>
+    <button type="button" className="reel-cover"
+      aria-haspopup="dialog" onClick={() => {
+        setOpen(true)
+        dialog.current.showModal()
+      }}>
+      <img loading="lazy" src="/images/grill-station.jpg" alt="" />
+      <span><i aria-hidden="true">▶</i> {t('Watch video', 'Ver video')}</span>
+    </button>
+    <dialog className="reel" ref={dialog} aria-label={title} onClose={() => setOpen(false)}>
+      <div>
+        <a href={reel} target="_blank" rel="noopener noreferrer">{t('Open on Facebook', 'Abrir en Facebook')} ↗</a>
+        <button type="button" aria-label={t('Close video', 'Cerrar video')} onClick={() => dialog.current.close()}>×</button>
+      </div>
+      {open && <iframe title={title} src={embed} allow="autoplay; encrypted-media; picture-in-picture; web-share" allowFullScreen />}
+    </dialog>
+  </>
+}
 
-const serviceLinks = [
-  /*
-  Calendar link doesn't work, but leaving here for future reference if they want to add it back in.
-  {
-    label: 'Book The Calendar',
-    href: 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0JrPGBWa7vAlCQ4LJ--9Zt3M4D2vwMNyjHtJPuuPi0ZHJTIH9I1_Hhl1Z2nR5G7BVDQ46zYQJQ',
-  },*/
-  {
-    label: 'Follow On Instagram',
-    href: 'https://www.instagram.com/barrigasandfriends',
-  },
-  {
-    label: 'Visit Facebook',
-    href: 'https://www.facebook.com/barrigasandfriends',
-  },
-]
-
-const paymentLinks = [
-  /*
-  Venmo link doesn't work, but leaving here for future reference if they want to add it back in.
-  {
-    label: 'Pay With Venmo',
-    href: 'https://venmo.com/u/DanielCorona-Barriga',
-  },*/
-  {
-    label: 'Pay With Cash App',
-    href: 'https://cash.app/$DanielCorona4',
-  },
-  {
-    label: 'Find On Google',
-    href: 'https://www.google.com/search?q=Barriga%27s+%26+Friends',
-  },
-]
+function Hero({ t }) {
+  const [index, setIndex] = useState(0)
+  const [id, alt, altEs] = photos[index]
+  return <section className="hero">
+    <img className={'backdrop ' + id} src={'/images/' + id + '.jpg'} alt={t(alt, altEs)} fetchPriority="high" />
+    <div className="copy">
+      <div className="eyebrow"><span />{t('Mobile taco catering', 'Taquizas a domicilio')}</div>
+      <h1>{t('Street tacos.', 'Tacos callejeros.')}<br /><em>{t('Your party.', 'En tu fiesta.')}</em></h1>
+      <p>{t('We bring the grill, the salsas, and the crew. Fresh Mexican street tacos, cooked on-site for your guests.', 'Llevamos la parrilla, las salsas y el equipo. Preparamos tacos mexicanos al momento para tus invitados.')}</p>
+      <div className="actions">
+        <a className="btn" href="#booking">{t('Booking inquiry', 'Consultar fecha')} <span>↗</span></a>
+        <a className="menu-link" href="#menu">{t('View menu', 'Ver menú')} ↓</a>
+      </div>
+    </div>
+    <div className="controls">
+      <span aria-live="polite">0{index + 1} / 03</span>
+      {[-1, 1].map(step => <button key={step} aria-label={step === 1 ? t('Next photo', 'Foto siguiente') : t('Previous photo', 'Foto anterior')}
+        onClick={() => setIndex((index + step + photos.length) % photos.length)}>
+        {step === 1 ? '→' : '←'}
+      </button>)}
+    </div>
+  </section>
+}
 
 function App() {
-  return (
-    <main className="page-shell">
-      <section className="hero-panel">
-        <div className="hero-copy">
-          <p className="eyebrow">Barriga&apos;s & Friends</p>
-          <h1>Traditional taco catering with street-side soul.</h1>
-          <p className="lead">
-            A mobile taco experience rooted in Mexican street food, built for
-            parties, private events, and gatherings that deserve something
-            memorable.
-          </p>
-
-          <div className="hero-actions">
-            {serviceLinks.map((link) => (
-              <a
-                key={link.label}
-                className="button-link"
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <ul className="highlights" aria-label="Barriga's and Friends highlights">
-            {highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+  const [es, setEs] = useState(() => {
+    try { return localStorage.getItem('baf-language') === 'es' }
+    catch { return false }
+  })
+  const t = (en, spanish) => es ? spanish : en
+  useEffect(() => {
+    const language = es ? 'es' : 'en'
+    document.documentElement.lang = language
+    try { localStorage.setItem('baf-language', language) }
+    catch { /* Switching languages still works without storage. */ }
+  }, [es])
+  return <>
+    <header id="top">
+      <a href="#top"><Logo /></a>
+      <nav><a href="#booking">{t('Catering', 'Taquizas')}</a><a href="#menu">{t('Menu', 'Menú')}</a><a href="#reviews">{t('Reviews', 'Reseñas')}</a><a href="#contact">{t('Contact', 'Contacto')}</a></nav>
+      <div className="language">
+        <button type="button" lang={t('es','en')} onClick={() => setEs(!es)}>
+          {t('Español', 'English')}
+        </button>
+        <a className="btn dark" href="#booking">{t('Booking inquiry', 'Consultar fecha')} <span>↗</span></a>
+      </div>
+    </header>
+    <main>
+      <Hero t={t} />
+      <div className="strip" aria-hidden="true">
+        {t(['Private parties', 'Birthdays', 'Weddings', 'Corporate events', 'Graduations'],
+          ['Fiestas privadas', 'Cumpleaños', 'Bodas', 'Eventos empresariales', 'Graduaciones']).map(item =>
+          <div key={item}><b>✳</b>{item}</div>)}
+        <b>✳</b>
+      </div>
+      <section className="split" id="booking">
+        <div className="grill">
+          {video ? <video controls muted playsInline preload="metadata" poster="/images/linktree-4.jpg" src={video} aria-label={t('Cooking with Barriga’s & Friends', 'Cocinando con Barriga’s & Friends')} />
+            : <ReelButton t={t} />}
         </div>
-
-        <div className="hero-visual">
-          <article className="feature-card feature-card-primary">
-            <p className="card-label">Signature Look</p>
-            <h2>Tacos layered with salsa, onion, cilantro, and color.</h2>
-            <img
-              src="/images/barrigas-feature-1.jpg"
-              alt="Street tacos topped with onions, cilantro, and salsa"
-            />
-          </article>
-          <article className="feature-card feature-card-secondary">
-            <p className="card-label">On The Grill</p>
-            <h2>Live-fire prep that brings the stand to the celebration.</h2>
-            <img
-              src="/images/barrigas-feature-2.jpg"
-              alt="Barriga's and Friends preparing tacos with onions, peppers, and potatoes on a grill"
-            />
-          </article>
-        </div>
+        <Inquiry t={t} />
       </section>
-
-      <section className="story-grid">
-        <article className="story-card intro-card">
-          <p className="section-kicker">About</p>
-          <h2>Barriga’s & Friends</h2>
-          <p>
-            Barriga’s & Friends is a mobile taco catering experience inspired by the tradition of the taquiza—bringing authentic Mexican street food to parties, private events, and gatherings.
-          </p>
-          <p>
-            With fresh ingredients, live-fire preparation, and a polished setup, the experience blends street-side flavor with event-ready presentation. Built on community and culture, it’s food made to be shared.
-          </p>
-        </article>
-
-        <article className="story-card quote-card">
-          <p className="section-kicker">What They Do</p>
-          <p className="quote">
-            "A mobile catering experience delivering authentic Mexican street food with a refined, event-ready approach."
-          </p>
-        </article>
+      <section className="split" id="menu">
+        <div>
+          <div className="eyebrow"><span />{t('From the grill', 'De la parrilla')}</div>
+          <h2>{t('Taco menu', 'Menú de tacos')}</h2>
+          <h3>{t('Meats', 'Carnes')}</h3><p>Al pastor · Bistec · Tripa · Chorizo · Campechano</p>
+          <h3>{t('Extras', 'Complementos')}</h3><p>{t('Lime wedge · Potato · Onion · Cilantro', 'Limón · Papa · Cebolla · Cilantro')}</p>
+          <h3>{t('Salsa', 'Salsas')}</h3><p>{t('Red · Green · Pico de gallo', 'Roja · Verde · Pico de gallo')}</p>
+          <a className="btn" href={t('/menu.html', '/menu.html?lang=es')} target="_blank" rel="noreferrer">{t('Open original menu', 'Ver menú completo')} ↗</a>
+        </div>
+        <img loading="lazy" src="/images/tacos-verde.jpg" alt={t('Tacos with green salsa, grilled onions and a roasted jalapeño', 'Tacos con salsa verde, cebolla asada y un jalapeño toreado')} />
       </section>
-
-      <section className="specialties-section">
-        <div className="section-heading">
-          <p className="section-kicker">Specialties</p>
-          <h2>Designed for events, centered on flavor.</h2>
-        </div>
-
-        <div className="specialty-grid">
-          {specialties.map((item) => (
-            <article key={item.title} className="specialty-card">
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="gallery-banner">
-        <div className="gallery-copy">
-          <p className="section-kicker">For Parties And Pop-Ups</p>
-          <h2>Restaurant energy, mobile freedom.</h2>
-          <p>
-            From backyard parties to private events and pop-ups, Barriga’s & Friends brings fresh, made-to-order tacos directly to you. With live-fire cooking, bilingual support, and a seamless setup, every event feels effortless, welcoming, and full of flavor.
-          </p>
-        </div>
-
-        <div className="payment-panel">
-          <p className="payment-heading">Quick Links</p>
-          {paymentLinks.map((link) => (
-            <a
-              key={link.label}
-              className="text-link"
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <footer className="site-footer">
-        <p>Powered by Blackburn Works LLC</p>
-      </footer>
+      <Reviews t={t} />
     </main>
-  )
+    <footer id="contact">
+      <div><h3>Barriga’s & Friends</h3>
+        <a href="tel:+15129207835">(512) 920-7835</a>
+        <a href="mailto:Barrigasandfriends@gmail.com">Barrigasandfriends@gmail.com</a></div>
+      <div><h3>{t('Payments', 'Pagos')}</h3>
+        <a href="https://venmo.com/u/Barrigas_andfriends">{t('Pay with Venmo', 'Pagar con Venmo')} ↗</a>
+        <a href="https://cash.app/$DanielCorona4">{t('Pay with Cash App', 'Pagar con Cash App')} ↗</a></div>
+      <div><h3>{t('Follow us', 'Síguenos')}</h3>
+        {Object.entries(links).map(([name, href]) => <a key={name} href={href}>{name} ↗</a>)}</div>
+      <a href="#top">{t('Back to top', 'Volver arriba')} ↑</a>
+      <small className="site-credit">
+        {t('Website by', 'Sitio web por')}{' '}
+        <a href="https://blackburn.works" target="_blank" rel="noopener noreferrer nofollow">
+          Blackburn Works <span aria-hidden="true">↗</span>
+        </a>
+      </small>
+    </footer>
+  </>
 }
 
 export default App

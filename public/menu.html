@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taco Menu | Barriga’s &amp; Friends</title>
+    <script>
+      if (new URLSearchParams(location.search).get('lang') === 'es') {
+        document.documentElement.lang = 'es'
+        document.title = 'Menú de tacos | Barriga’s & Friends'
+      }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        background: #101010;
+      }
+      svg { display: block; width: min(100%, 752px, 77.52svh); }
+      html:lang(en) #spanish { display: none; }
+      #spanish { font: 32px Georgia, serif; text-anchor: middle; fill: #92532f; }
+      .heading { font-size: 42px; }
+      @media print {
+        body { background: white; min-height: auto; }
+        svg { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Skip the two pale columns on the left of the original artwork. -->
+    <svg viewBox="2 0 752 970" overflow="hidden" role="img" aria-labelledby="menu-title">
+      <title id="menu-title">Taco menu. Meats: al pastor, bistec, tripa, chorizo, campechano. Extras: lime wedge, potato, onion, cilantro. Salsa: red, green, pico de gallo.</title>
+      <image href="/images/taco-menu.png" width="754" height="970" />
+      <g id="spanish">
+        <path d="M130 293H625V380H660V848H95V380H130Z" fill="white" />
+        <text x="378" y="356" font-size="72">MENÚ</text>
+        <text x="378" y="420" class="heading">CARNES</text>
+        <text x="378" y="465">AL PASTOR</text>
+        <text x="378" y="501">BISTEC</text>
+        <text x="378" y="537">TRIPA</text>
+        <text x="378" y="573">CHORIZO</text>
+        <text x="378" y="609">CAMPECHANO</text>
+        <text x="378" y="665" class="heading">COMPLEMENTOS</text>
+        <text x="378" y="704">LIMÓN, PAPA,</text>
+        <text x="378" y="740">CEBOLLA Y CILANTRO</text>
+        <text x="378" y="790" class="heading">SALSAS</text>
+        <text x="378" y="830" font-size="29">ROJA, VERDE Y PICO DE GALLO</text>
+      </g>
+    </svg>
+    <script>
+      if (document.documentElement.lang === 'es') {
+        document.getElementById('menu-title').textContent =
+          'Menú de tacos. Carnes: al pastor, bistec, tripa, chorizo y campechano. Complementos: limón, papa, cebolla y cilantro. Salsas: roja, verde y pico de gallo.'
+      }
+    </script>
+  </body>
+</html>
