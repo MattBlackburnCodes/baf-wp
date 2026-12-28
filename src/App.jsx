@@ -11,23 +11,53 @@ const video = import.meta.env.VITE_COOKING_VIDEO
 const reel = 'https://www.facebook.com/reel/1459728249455822/'
 const embed = 'https://www.facebook.com/plugins/video.php?height=476&href=' +
   encodeURIComponent(reel) + '&show_text=false&width=267&t=0'
-const mapsKey = import.meta.env.VITE_GOOGLE_MAPS_KEY
-const place = import.meta.env.VITE_GOOGLE_PLACE_ID
+const testimonials = [
+  {
+    author: 'Sydney Dawkins',
+    rating: 5,
+    quote: 'They had the perfect setup and they were quick to get food out to our guests.',
+    url: 'https://share.google/ZDcGLtRIsGULQ9eBC',
+  },
+  {
+    author: 'Tiffany Hernandez',
+    rating: 5,
+    quote: 'The smell, the sauces, the fresh toppings, everything is top tier and like no other',
+    url: 'https://share.google/i6G4gzYWWCLDJNqtf',
+  },
+  {
+    author: 'Carmen De La Torre',
+    rating: 5,
+    quote: 'The cook was very friendly but most importantly the tacos were absolutely delicious!',
+    url: 'https://share.google/ztkdmEbq9EWoYt8wE',
+  },
+]
+
+function StarRating({ rating, t }) {
+  return <svg width="116" height="20" viewBox="0 0 116 20" role="img"
+    aria-label={t(`${rating} out of 5 stars`, `${rating} de 5 estrellas`)}
+    stroke="var(--orange)" strokeLinejoin="round">
+    {[1, 2, 3, 4, 5].map(star => (
+      <path key={star} transform={`translate(${(star - 1) * 24} 0)`}
+        fill={star <= rating ? 'var(--orange)' : 'none'}
+        d="M10 1 12.8 6.8 19 7.7 14.5 12.1 15.6 18.4 10 15.4 4.4 18.4 5.5 12.1 1 7.7 7.2 6.8Z" />
+    ))}
+  </svg>
+}
 
 function Reviews({ t }) {
-  useEffect(() => {
-    if (!mapsKey || !place || document.querySelector('#maps')) return
-    const script = document.createElement('script')
-    script.id = 'maps'
-    script.src = 'https://maps.googleapis.com/maps/api/js?libraries=places&loading=async&key=' + encodeURIComponent(mapsKey)
-    document.head.append(script)
-  }, [])
   return <section id="reviews">
     <h2>{t('Google reviews', 'Reseñas en Google')}</h2>
-    {mapsKey && place && <gmp-place-details>
-      <gmp-place-details-place-request place={place} />
-      <gmp-place-name /><gmp-place-rating /><gmp-place-reviews />
-    </gmp-place-details>}
+    <div className="testimonials">
+      {testimonials.map(({ author, rating, quote, url }) => (
+        <figure key={url}>
+          <StarRating rating={rating} t={t} />
+          <blockquote lang="en" cite={url}>“{quote}”</blockquote>
+          <figcaption>
+            <a href={url}>{author} <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
     <a className="btn" href={reviews}>{t('Read or leave a review', 'Leer o escribir una reseña')} ↗</a>
   </section>
 }

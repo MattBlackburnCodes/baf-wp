@@ -98,7 +98,11 @@ input,select,textarea{display:block;width:100%;min-width:0;margin-top:5px;backgr
 h3{margin:26px 0 6px;color:var(--orange);font-size:22px}
 #menu .btn{margin-top:36px}
 #reviews{text-align:center;padding:60px var(--pad) 80px}
-gmp-place-details{display:block;max-width:620px;margin:24px auto}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin:32px auto;text-align:left}
+.testimonials figure{display:flex;flex-direction:column;gap:24px;margin:0;padding:28px;background:var(--ink);color:var(--paper);border-radius:18px}
+.testimonials blockquote{margin:0;font-size:clamp(19px,1.5vw,24px);line-height:1.45}
+.testimonials figcaption{margin-top:auto;color:var(--orange);font-weight:800}
+.testimonials a:hover{text-decoration:underline}
 footer{padding:54px var(--pad);flex-wrap:wrap;gap:32px;align-items:start}
 footer h3{margin:0 0 14px}
 footer a{display:block;margin-bottom:10px;overflow-wrap:anywhere}
