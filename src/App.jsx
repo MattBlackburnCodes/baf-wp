@@ -158,7 +158,7 @@ function App() {
         <a href="mailto:Barrigasandfriends@gmail.com">Barrigasandfriends@gmail.com</a></div>
       <div><h3>{t('Payments', 'Pagos')}</h3>
         <a href="https://venmo.com/u/Barrigas_andfriends">{t('Pay with Venmo', 'Pagar con Venmo')} ↗</a>
-        <a href="https://cash.app/$DanielCorona4">{t('Pay with Cash App', 'Pagar con Cash App')} ↗</a></div>
+        <a href="https://cash.app/$Barrigasandfriends">{t('Pay with Cash App', 'Pagar con Cash App')} ↗</a></div>
       <div><h3>{t('Follow us', 'Síguenos')}</h3>
         {Object.entries(links).map(([name, href]) => <a key={name} href={href}>{name} ↗</a>)}</div>
       <a href="#top">{t('Back to top', 'Volver arriba')} ↑</a>
